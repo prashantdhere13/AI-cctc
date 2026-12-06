@@ -37,6 +37,9 @@ Designer*.png
 .env.*
 command.txt
 
+# Desktop app runtime
+.app-profile/
+
 # OS files
 .DS_Store
 Thumbs.db

@@ -9,6 +9,7 @@ from uuid import uuid4
 from fastapi import APIRouter, FastAPI, Header, HTTPException, Query, Request, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
+from fastapi.staticfiles import StaticFiles
 
 from app import analytics, anpr, auth, data, db, events, notifications, streams, throwing
 from app.ai.router import router as ai_router
@@ -1088,3 +1089,18 @@ async def alert_stream(websocket: WebSocket):
 
 app.include_router(router, prefix="/api")
 app.include_router(ai_router, prefix="/api/ai")
+
+FRONTEND_DIST = Path(__file__).resolve().parents[2] / "frontend" / "dist"
+if FRONTEND_DIST.exists():
+    assets = FRONTEND_DIST / "assets"
+    if assets.exists():
+        app.mount("/assets", StaticFiles(directory=assets), name="assets")
+
+    @app.get("/{full_path:path}")
+    def serve_frontend(full_path: str):
+        if full_path.startswith("api/") or full_path == "api":
+            raise HTTPException(status_code=404)
+        file_path = (FRONTEND_DIST / full_path).resolve()
+        if full_path and file_path.is_file() and FRONTEND_DIST.resolve() in file_path.parents:
+            return FileResponse(file_path)
+        return FileResponse(FRONTEND_DIST / "index.html")
