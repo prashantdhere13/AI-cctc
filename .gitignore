@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+dist/
+frontend/dist/
+.vite/
+
+# Runtime data
+*.db
+*.sqlite
+*.sqlite3
+backend/smart_society.db
+backend/evidence/
+PyWhatKit_DB.txt
+backend/PyWhatKit_DB.txt
+*.log
+
+# Local test footage and design exports
+*.mp4
+*.avi
+*.mov
+*.mkv
+Designer*.png
+
+# Local secrets and machine-specific notes
+.env
+.env.*
+command.txt
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,6 @@
+torch==2.15.0+cpu
+torchvision==0.29.2+cpu
+ultralytics==8.4.220
+easyocr==1.7.2
+opencv-python==4.10.0.84
+lap>=0.5.12
